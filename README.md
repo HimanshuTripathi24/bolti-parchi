@@ -20,6 +20,12 @@ The old offline HTML had no handwriting reader at all, and ordinary OCR (Tessera
 - **Type it:** paste or type the text, or load a .txt file.
 - **Speak it:** hold the 🎙 button and dictate, like a WhatsApp voice note; let go to send. Hindi, English or a mix. The recording (16 kHz WAV, up to 90 s) goes to the reader and is not stored.
 
+### Short patient links
+
+With a link store configured, patients get short links like `https://bolti-parchi.vercel.app/p/aB3dE9xK#k7Lm2QpX4vZr9TcW` instead of a 1,500-character link. Only an **encrypted** copy of the full link is stored (AES-256-GCM, in Upstash Redis), and it deletes itself when the link expires. The decryption key is the part after `#`, which browsers never send to servers, so neither the server nor the database can read any prescription; the patient's phone decrypts it. Without a link store the site uses the full link, so nothing breaks.
+
+Setup on Vercel: **Storage → Marketplace → Upstash for Redis (free plan) → connect to this project.** That adds `KV_REST_API_URL` and `KV_REST_API_TOKEN`; then redeploy.
+
 ### Medicine reminders for patients
 
 The patient page has a **Set medicine reminders** section. Each dose time has its own button that opens Google Calendar with the reminder filled in (medicine, dose, food timing), repeating daily for the prescribed number of days; before-food doses are set 30 minutes earlier. One more button downloads a calendar file (.ics) with every reminder and an alarm at each dose time, for any calendar app. SOS medicines get no reminders. The timetable travels inside the signed patient link; nothing is sent to Google unless the patient taps a Google Calendar button.
@@ -111,6 +117,7 @@ A scan usually takes 10–30 seconds. On the free tier, Google gives lower prior
 | `api/index.js`, `vercel.json` | Vercel function and settings |
 | `lib/extract.js` | The Gemini prompt, output format and model fallback for reading prescriptions |
 | `lib/tokens.js` | Signed, expiring patient links |
+| `lib/shortlinks.js` | Encrypted short patient links |
 | `lib/auth.js` | Sign-in, sessions, lockout, safe-setup checks |
 | `lib/tts.js` | Voice notes: offline Hindi (Piper) and Gemini English |
 | `lib/piper.js` | Offline Hindi voice: pauses, slow medicine names |

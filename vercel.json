@@ -19,6 +19,10 @@
     {
       "source": "/listen",
       "destination": "/listen.html"
+    },
+    {
+      "source": "/p/:id([A-Za-z0-9]{8})",
+      "destination": "/listen.html"
     }
   ],
   "headers": [

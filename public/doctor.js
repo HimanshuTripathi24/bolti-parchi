@@ -667,7 +667,8 @@ $("approveBtn").onclick = async () => {
   try {
     const out = await api("/api/approve", { en, hi, approved: true, days: Math.min(90, Math.max(1, Math.round(Number($("days").value)) || 30)), schedule: buildSchedule(data) });
     token = out.token;
-    const url = `${location.origin}/listen#${token}`;
+    // Short link when the server has its link store; otherwise the full (long) link.
+    const url = out.short ? `${location.origin}/p/${out.short.id}#${out.short.key}` : `${location.origin}/listen#${token}`;
     $("link").textContent = url;
     $("openLink").href = url;
     $("expiry").textContent = new Date(out.exp * 1000).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });

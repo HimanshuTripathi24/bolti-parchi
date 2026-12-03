@@ -9,6 +9,11 @@ and data-security approval.
 **No database.** The server stores no images, prescriptions or patient details. The doctor-approved
 text travels inside the patient link itself, and the server only checks the link's signature.
 
+**Short links (optional).** If a link store is configured, the only thing kept is an encrypted copy of
+each patient link (AES-256-GCM, key derived with HKDF and bound to the link id), with an expiry equal to
+the link's. The key is in the part of the short link after `#`, which is never sent to the server, so
+the stored copies cannot be read by the server, the database provider or anyone with database access.
+
 **Doctor side**
 - One clinic password (`APP_PASSWORD`), checked once at sign-in in constant time.
 - Sign-in returns a signed session that lasts 12 hours. The browser keeps only that session (in
