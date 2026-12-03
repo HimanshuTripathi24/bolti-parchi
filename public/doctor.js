@@ -1,5 +1,6 @@
-import { buildScripts } from "./scripts.js";
+import { buildScripts, buildSchedule } from "./scripts.js";
 import { speak, stopSpeaking, hasVoiceFor } from "./speak.js";
+import { Recorder, toBase64, MAX_SECONDS } from "./recorder.js";
 
 const $ = (id) => document.getElementById(id);
 const MAX_EDGE = 2576; // long edge sent to Gemini; enough detail for handwriting
@@ -94,19 +95,100 @@ function setMode(m) {
   mode = m;
   $("tabPhoto").setAttribute("aria-selected", String(m === "photo"));
   $("tabText").setAttribute("aria-selected", String(m === "text"));
+  $("tabVoice").setAttribute("aria-selected", String(m === "voice"));
   $("photoPane").classList.toggle("hidden", m !== "photo");
   $("textPane").classList.toggle("hidden", m !== "text");
+  $("voicePane").classList.toggle("hidden", m !== "voice");
   updateReadBtn();
 }
 $("tabPhoto").onclick = () => setMode("photo");
 $("tabText").onclick = () => setMode("text");
+$("tabVoice").onclick = () => setMode("voice");
+
+// ---------- hold-to-talk dictation (like a WhatsApp voice note) ----------
+let voice = null; // { blob, seconds }
+let rec = null;
+let holding = false;
+const fmtSecs = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+
+async function startTalking() {
+  if (holding) return;
+  holding = true;
+  $("readStatus").textContent = "";
+  const r = new Recorder({
+    onLevel: (l) => { if (rec === r) $("talkLevel").style.width = `${Math.round(l * 100)}%`; },
+    onTick: (s) => { if (rec === r) $("talkTime").textContent = `Recording ${fmtSecs(s)} (up to ${MAX_SECONDS / 60 | 0}:${String(MAX_SECONDS % 60).padStart(2, "0")})`; },
+    onMax: () => { if (rec === r) stopTalking(); },
+  });
+  rec = r;
+  let started;
+  try {
+    started = await r.start();
+  } catch (e) {
+    if (rec === r) rec = null;
+    holding = false;
+    $("readStatus").textContent = e?.name === "NotAllowedError"
+      ? "The microphone is blocked. Allow microphone access for this site in the browser, then try again."
+      : "Couldn't start the microphone on this device.";
+    return;
+  }
+  if (!started || rec !== r || !holding) {
+    // Let go while the microphone was still starting: make sure it is off, keep nothing.
+    await r.cancel();
+    if (rec === r) { rec = null; holding = false; }
+    $("talkTime").textContent = "Too short. Keep holding the button while you speak.";
+    return;
+  }
+  $("talkBtn").classList.add("recording");
+  $("talkHint").textContent = "Listening… let go to send.";
+}
+
+async function stopTalking() {
+  if (!holding) return;
+  holding = false;
+  $("talkBtn").classList.remove("recording");
+  $("talkLevel").style.width = "0";
+  $("talkHint").textContent = "Hold the button and speak the prescription. Let go to send it.";
+  const r = rec;
+  rec = null;
+  if (!r) return;
+  const out = await r.stop();
+  if (!out || out.seconds < 1.2) {
+    $("talkTime").textContent = "Too short. Keep holding the button while you speak.";
+    return;
+  }
+  voice = out;
+  $("talkTime").textContent = `Recorded ${fmtSecs(out.seconds)}. Sending…`;
+  $("voicePlayback").src = URL.createObjectURL(out.blob);
+  $("voiceDone").classList.remove("hidden");
+  updateReadBtn();
+  $("readBtn").click(); // send on release, like a voice note
+}
+
+const talk = $("talkBtn");
+talk.addEventListener("pointerdown", (e) => {
+  e.preventDefault();
+  try { talk.setPointerCapture(e.pointerId); } catch {} // keeps "let go" working if the finger slides off
+  startTalking();
+});
+for (const ev of ["pointerup", "pointercancel", "lostpointercapture"]) talk.addEventListener(ev, () => stopTalking());
+talk.addEventListener("contextmenu", (e) => e.preventDefault());
+talk.addEventListener("keydown", (e) => { if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); startTalking(); } });
+talk.addEventListener("keyup", (e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); stopTalking(); } });
+$("voiceRedo").onclick = () => {
+  voice = null;
+  $("voiceDone").classList.add("hidden");
+  $("talkTime").textContent = "";
+  updateReadBtn();
+  talk.focus();
+};
 
 const img = { el: null, rot: 0, crop: null, scale: 1 };
 const canvas = $("canvas");
 const ctx = canvas.getContext("2d");
 
 function updateReadBtn() {
-  $("readBtn").disabled = mode === "photo" ? !img.el : !$("rxText").value.trim();
+  $("readBtn").disabled = mode === "photo" ? !img.el : mode === "voice" ? !voice : !$("rxText").value.trim();
 }
 $("rxText").addEventListener("input", updateReadBtn);
 
@@ -254,6 +336,8 @@ $("readBtn").onclick = async () => {
       const { b64, dataUrl } = await exportImage();
       body = { imageBase64: b64, mediaType: "image/jpeg" };
       refUrl = dataUrl;
+    } else if (mode === "voice") {
+      body = { audioBase64: await toBase64(voice.blob), mediaType: "audio/wav" };
     } else {
       body = { text: $("rxText").value };
     }
@@ -581,7 +665,7 @@ $("approveBtn").onclick = async () => {
   if (!["c1", "c2", "c3"].every((c) => $(c).checked)) return (status.textContent = "Tick all three checks to approve.");
   status.textContent = "";
   try {
-    const out = await api("/api/approve", { en, hi, approved: true, days: Math.min(90, Math.max(1, Math.round(Number($("days").value)) || 30)) });
+    const out = await api("/api/approve", { en, hi, approved: true, days: Math.min(90, Math.max(1, Math.round(Number($("days").value)) || 30)), schedule: buildSchedule(data) });
     token = out.token;
     const url = `${location.origin}/listen#${token}`;
     $("link").textContent = url;
@@ -653,6 +737,9 @@ $("newRx").onclick = () => {
   img.el = null;
   img.crop = null;
   $("rxText").value = "";
+  voice = null;
+  $("voiceDone").classList.add("hidden");
+  $("talkTime").textContent = "";
   $("camera").value = "";
   $("gallery").value = "";
   $("editorWrap").classList.add("hidden");

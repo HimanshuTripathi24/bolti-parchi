@@ -1,4 +1,5 @@
 import { speak, stopSpeaking, hasVoiceFor } from "./speak.js";
+import { renderReminders } from "./reminders.js";
 
 const $ = (id) => document.getElementById(id);
 const token = location.hash.slice(1);
@@ -152,6 +153,9 @@ function select(l) {
   $("stop").textContent = t.stop;
   $("stampLine").textContent = rx.iat ? fmtDate(rx.iat, "en") : "";
   renderScript(rx[l], l);
+  const rem = $("reminders");
+  rem.classList.toggle("hidden", !(rx.schedule || []).length);
+  if ((rx.schedule || []).length) renderReminders(rem, rx.schedule, l);
   $("speechStatus").textContent = "";
   $("expires").textContent = `${t.expires} ${fmtDate(rx.exp, l)}`;
   $("audio").classList.add("hidden");

@@ -147,6 +147,34 @@ function lineHi(m, i) {
   return text;
 }
 
+// Default dose times when the prescription gives "N times a day" but not which times.
+const DEFAULT_TIMES = { 1: ["morning"], 2: ["morning", "night"], 3: ["morning", "afternoon", "night"], 4: ["morning", "afternoon", "evening", "night"] };
+
+/**
+ * A compact timetable for calendar reminders, built from the doctor-checked table.
+ * Each item: n/h = name (English/Hindi), de/dh = how to take it, t = times of day,
+ * d = number of days (0 = ongoing), sos = only when needed (no reminders).
+ */
+export function buildSchedule(data) {
+  return (data.medicines || []).map((m) => {
+    const [one, , oneHi] = FORM[m.form] || FORM.other;
+    const n = Number(m.duration_number) || 0;
+    const days = { days: n, weeks: n * 7, months: n * 30 }[m.duration_unit] || 0;
+    let times = ORDER.filter((t) => (m.times_of_day || []).includes(t));
+    if (!times.length && !m.as_needed) times = DEFAULT_TIMES[Number(m.times_per_day)] || [];
+    return {
+      n: [m.medicine_name, m.strength, one].filter(Boolean).join(" ").slice(0, 120),
+      h: [(m.name_hindi || m.medicine_name || "").trim(), unitsHi(m.strength || ""), oneHi].filter(Boolean).join(" ").slice(0, 120),
+      de: [doseEn(m), FOOD_EN[m.food]].filter(Boolean).join(", ").slice(0, 160),
+      dh: [doseHi(m), FOOD_HI[m.food]].filter(Boolean).join(", ").slice(0, 160),
+      t: m.as_needed ? [] : times,
+      d: Math.min(days, 365),
+      f: FOOD_EN[m.food] ? m.food : "",
+      sos: Boolean(m.as_needed),
+    };
+  }).slice(0, 30);
+}
+
 export function buildScripts(data) {
   const meds = data.medicines || [];
   const n = meds.length;

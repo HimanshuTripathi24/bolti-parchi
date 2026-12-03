@@ -14,6 +14,16 @@ The old offline HTML had no handwriting reader at all, and ordinary OCR (Tessera
 - to use medical context (real Indian brands, strengths that exist, usual dosing) to work out unclear words
 - to **flag** what it isn't sure about instead of guessing silently: each medicine gets a confidence level (green, yellow or red) and a note on what is unclear
 
+### Three ways to enter a prescription
+
+- **Photo:** take or choose a photo; crop to the medicines.
+- **Type it:** paste or type the text, or load a .txt file.
+- **Speak it:** hold the 🎙 button and dictate, like a WhatsApp voice note; let go to send. Hindi, English or a mix. The recording (16 kHz WAV, up to 90 s) goes to the reader and is not stored.
+
+### Medicine reminders for patients
+
+The patient page has a **Set medicine reminders** section. Each dose time has its own button that opens Google Calendar with the reminder filled in (medicine, dose, food timing), repeating daily for the prescribed number of days; before-food doses are set 30 minutes earlier. One more button downloads a calendar file (.ics) with every reminder and an alarm at each dose time, for any calendar app. SOS medicines get no reminders. The timetable travels inside the signed patient link; nothing is sent to Google unless the patient taps a Google Calendar button.
+
 ### Abbreviation database
 
 `data/abbreviations.json` holds 77 standard prescription abbreviations (OD, BD, TDS, QID, HS, SOS, PRN, AC, PC, BBF, Q6H, routes, eye and ear codes, forms, units) plus the patterns doctors use (`1-0-1`, `5/7`, `1/52`, `x 5d`). Each entry has its Latin origin, plain English and Hindi meaning, what it means for the dose, and a caution if it is known to be error-prone.
@@ -110,3 +120,5 @@ A scan usually takes 10–30 seconds. On the free tier, Google gives lower prior
 | `public/index.html`, `doctor.js` | Doctor screens: upload, crop, review, approve, share |
 | `public/scripts.js` | English and Hindi script templates |
 | `public/listen.html`, `listen.js` | Patient listening page |
+| `public/reminders.js` | Google Calendar buttons and .ics reminders |
+| `public/recorder.js` | Hold-to-talk voice recorder (WAV) |

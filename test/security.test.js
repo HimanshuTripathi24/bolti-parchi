@@ -190,3 +190,42 @@ test("a deployment without APP_PASSWORD/LINK_SECRET switches the doctor side off
   const r = spawnSync(process.execPath, ["--input-type=module", "-e", script], { encoding: "utf8" });
   assert.equal(r.stdout.trim(), "503", r.stderr);
 });
+
+// ---------- dictation and reminders ----------
+const WAV = (() => {
+  const b = Buffer.alloc(44 + 3200);
+  b.write("RIFF", 0); b.writeUInt32LE(36 + 3200, 4); b.write("WAVE", 8); b.write("fmt ", 12);
+  b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(16000, 24); b.writeUInt32LE(32000, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34);
+  b.write("data", 36); b.writeUInt32LE(3200, 40);
+  return b.toString("base64");
+})();
+
+test("a real WAV dictation is accepted; fake or mislabelled audio is not", async () => {
+  const auth = await signIn();
+  assert.equal((await call("extract", { audioBase64: WAV, mediaType: "audio/wav" }, { headers: auth })).status, 200);
+  assert.equal((await call("extract", { audioBase64: JPEG, mediaType: "audio/wav" }, { headers: auth })).status, 400, "an image posing as audio");
+  assert.equal((await call("extract", { audioBase64: WAV, mediaType: "audio/mpeg" }, { headers: auth })).status, 400, "wrong type");
+  assert.equal((await call("extract", { audioBase64: WAV, text: "Tab X", mediaType: "audio/wav" }, { headers: auth })).status, 400, "two inputs at once");
+});
+
+test("the reminder schedule in a link is checked and kept", async () => {
+  const auth = await signIn();
+  const base = { en: "Take 1 tablet.", hi: "1 गोली लें।", approved: true };
+  const good = [{ n: "Pan 40 mg tablet", h: "पैन गोली", de: "1 tablet, before food", dh: "1 गोली", t: ["morning"], d: 5, f: "before_food", sos: false }];
+  const a = await call("approve", { ...base, schedule: good }, { headers: auth });
+  assert.equal(a.status, 200);
+  const o = await call("open", { token: a.json.token });
+  assert.deepEqual(o.json.schedule, good);
+  for (const bad of [
+    [{ ...good[0], t: ["midnight"] }],
+    [{ ...good[0], d: 9999 }],
+    [{ ...good[0], evil: 1 }],
+    "not a list",
+    Array.from({ length: 31 }, () => good[0]),
+  ]) assert.equal((await call("approve", { ...base, schedule: bad }, { headers: auth })).status, 400, JSON.stringify(bad).slice(0, 60));
+});
+
+test("the microphone is allowed for this site only", async () => {
+  const r = await call("config", undefined, { method: "GET" });
+  assert.match(r.headers["Permissions-Policy"], /microphone=\(self\)/);
+});

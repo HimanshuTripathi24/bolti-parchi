@@ -61,6 +61,7 @@
       <div class="segmented" role="tablist">
         <button id="tabPhoto" role="tab" aria-selected="true" type="button">Photo</button>
         <button id="tabText" role="tab" aria-selected="false" type="button">Type it</button>
+        <button id="tabVoice" role="tab" aria-selected="false" type="button">Speak it</button>
       </div>
 
       <div id="photoPane">
@@ -83,6 +84,24 @@
             <label class="check-inline"><input id="enhance" type="checkbox"> Darken faint ink</label>
           </div>
         </div>
+      </div>
+
+      <div id="voicePane" class="hidden">
+        <div class="talk">
+          <button id="talkBtn" class="talk-btn" type="button" aria-describedby="talkHint">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z" fill="currentColor"/></svg>
+          </button>
+          <div class="talk-side">
+            <p id="talkHint" class="talk-hint">Hold the button and speak the prescription. Let go to send it.</p>
+            <div class="talk-meter" aria-hidden="true"><span id="talkLevel"></span></div>
+            <p id="talkTime" class="talk-time" aria-live="polite"></p>
+          </div>
+        </div>
+        <div id="voiceDone" class="toolrow hidden">
+          <audio id="voicePlayback" controls></audio>
+          <button id="voiceRedo" class="small" type="button">Record again</button>
+        </div>
+        <p class="note">For each medicine say: the name, strength, how much, how often and when, before or after food, and for how many days. Hindi, English or a mix is fine. Don’t say the patient’s name. Up to 90 seconds.</p>
       </div>
 
       <div id="textPane" class="hidden">
