@@ -28,7 +28,13 @@ Setup on Vercel: **Storage → Marketplace → Upstash for Redis (free plan) →
 
 ### Medicine reminders for patients
 
-The patient page has a **Set medicine reminders** section. Each dose time has its own button that opens Google Calendar with the reminder filled in (medicine, dose, food timing), repeating daily for the prescribed number of days; before-food doses are set 30 minutes earlier. One more button downloads a calendar file (.ics) with every reminder and an alarm at each dose time, for any calendar app. SOS medicines get no reminders. The timetable travels inside the signed patient link; nothing is sent to Google unless the patient taps a Google Calendar button.
+The patient page has a **Set medicine reminders** section. Reminders repeat daily for the prescribed number of days; before-food doses are set 30 minutes earlier; SOS medicines get none. Each phone gets the method that works on it:
+
+- **Android:** each dose button opens the phone's own "add event" screen in whatever calendar app it uses (Google, Samsung or another), filled in and repeating. If no app can take it, Google Calendar opens on the web. (Android's Google Calendar app cannot open .ics files, so a file alone does not work there.)
+- **iPhone:** the big button fetches the calendar file from the server; iPhone offers **Add All** into Apple Calendar.
+- **Computers:** dose buttons open Google Calendar on the web; the calendar file opens in Outlook, Apple Calendar or Thunderbird.
+
+The file is standard iCalendar (RFC 5545, `.ics`), the universal calendar format, with an alarm at each dose time. Reminders for the same link have stable IDs, so adding them again updates instead of duplicating. The timetable travels inside the signed patient link; nothing is sent to Google unless the patient taps a Google Calendar button.
 
 ### Abbreviation database
 
@@ -127,5 +133,6 @@ A scan usually takes 10–30 seconds. On the free tier, Google gives lower prior
 | `public/index.html`, `doctor.js` | Doctor screens: upload, crop, review, approve, share |
 | `public/scripts.js` | English and Hindi script templates |
 | `public/listen.html`, `listen.js` | Patient listening page |
-| `public/reminders.js` | Google Calendar buttons and .ics reminders |
+| `public/reminders.js` | Reminder buttons for Android, iPhone and computers |
+| `public/ics.js` | iCalendar (.ics) file, Google and Android calendar links |
 | `public/recorder.js` | Hold-to-talk voice recorder (WAV) |

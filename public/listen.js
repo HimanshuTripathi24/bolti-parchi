@@ -184,7 +184,7 @@ function select(l) {
   renderScript(rx[l], l);
   const rem = $("reminders");
   rem.classList.toggle("hidden", !(rx.schedule || []).length);
-  if ((rx.schedule || []).length) renderReminders(rem, rx.schedule, l);
+  if ((rx.schedule || []).length) renderReminders(rem, rx.schedule, l, token);
   $("speechStatus").textContent = "";
   $("expires").textContent = `${t.expires} ${fmtDate(rx.exp, l)}`;
   $("audio").classList.add("hidden");
