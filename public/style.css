@@ -59,8 +59,20 @@ body {
 }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
 .brand-mark { width: 40px; height: 40px; flex: none; }
-.brand-name { font-family: var(--serif); font-size: var(--t-xl); line-height: 1.05; }
-.brand-name span { display: block; font-size: var(--t-sm); color: var(--muted); font-family: var(--sans); line-height: 1.3; }
+.brand-name { display: flex; flex-direction: column; line-height: 1.05; }
+.brand-word { font-family: var(--serif); font-size: var(--t-xl); letter-spacing: 0.06em; }
+.brand-word:lang(hi) { letter-spacing: 0; }
+.brand-hi { font-size: var(--t-sm); color: var(--muted); font-family: var(--sans); line-height: 1.3; margin-top: 2px; }
+.listen-page .brand-hi { letter-spacing: 0.08em; font-size: var(--t-xs); }
+
+/* The name is an acronym; its full form sits beside the wordmark like a letterhead's credentials line. */
+.brand-acro {
+  flex: 1; min-width: 0; margin: 0 0 0 4px; padding-left: 18px; border-left: 1.5px solid var(--ward-deep);
+  font-size: 0.75rem; line-height: 1.55; color: var(--muted); letter-spacing: 0.01em;
+}
+.acro-line { display: block; }
+.acro-part { white-space: nowrap; } /* lines only break between phrases */
+.brand-acro b { color: var(--ink); font-weight: 700; font-size: 1.08em; }
 .signout { background: none; border: 0; color: var(--muted); font: inherit; font-size: var(--t-sm); cursor: pointer; padding: 6px 8px; min-height: auto; }
 .signout:hover { color: var(--ink); }
 
@@ -331,7 +343,8 @@ textarea { min-height: 120px; resize: vertical; line-height: 1.6; }
   .original { position: static; max-width: 360px; }
 }
 @media (max-width: 640px) {
-  .letterhead { padding: 14px 16px 10px; }
+  .letterhead { padding: 14px 16px 10px; flex-wrap: wrap; row-gap: 8px; }
+  .brand-acro { order: 3; flex-basis: 100%; margin: 0; padding: 8px 0 0; border-left: 0; border-top: 1px solid var(--ward-deep); font-size: 0.7rem; }
   .listen-page .desk { padding: 0 10px 40px; }
   .desk { padding: 0 10px 40px; }
   .slip { padding: 28px 16px 28px; }
