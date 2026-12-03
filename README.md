@@ -14,6 +14,17 @@ The old offline HTML had no handwriting reader at all, and ordinary OCR (Tessera
 - to use medical context (real Indian brands, strengths that exist, usual dosing) to work out unclear words
 - to **flag** what it isn't sure about instead of guessing silently: each medicine gets a confidence level (green, yellow or red) and a note on what is unclear
 
+### Abbreviation database
+
+`data/abbreviations.json` holds 77 standard prescription abbreviations (OD, BD, TDS, QID, HS, SOS, PRN, AC, PC, BBF, Q6H, routes, eye and ear codes, forms, units) plus the patterns doctors use (`1-0-1`, `5/7`, `1/52`, `x 5d`). Each entry has its Latin origin, plain English and Hindi meaning, what it means for the dose, and a caution if it is known to be error-prone.
+
+It is used three ways:
+1. **The AI reads with it.** The whole list is built into the reader's instructions, so editing the file updates the AI.
+2. **The server double-checks the AI.** It decodes each medicine's written line itself (`lib/abbrev.js`). If the slip says TDS but the AI read twice a day, or says PC but the AI read before food, the medicine is marked "AI unsure" with the reason. Error-prone abbreviations (QD, QOD, U, IU, µg, SC, ear and eye codes) are always flagged for the doctor.
+3. **Doctors see the decoding** under each medicine ("BD = twice a day; PC = after food"), and can open the full list on the Check screen.
+
+To add or correct an abbreviation, edit the JSON file and run `npm test` (the tests check the file and the decoder).
+
 Tips for best reading:
 1. **Crop** to just the medicines (drag a box). This also keeps the patient's name out of the upload.
 2. Take the photo flat, in good light, without shadows. Use **Rotate** if it's sideways.
@@ -93,6 +104,8 @@ A scan usually takes 10–30 seconds. On the free tier, Google gives lower prior
 | `lib/auth.js` | Sign-in, sessions, lockout, safe-setup checks |
 | `lib/tts.js` | Voice notes: offline Hindi (Piper) and Gemini English |
 | `lib/piper.js` | Offline Hindi voice: pauses, slow medicine names |
+| `data/abbreviations.json` | The abbreviation database |
+| `lib/abbrev.js` | Decodes abbreviations and cross-checks the AI |
 | `scripts/fetch-voice.mjs` | Downloads and fingerprint-checks the Hindi voice |
 | `public/index.html`, `doctor.js` | Doctor screens: upload, crop, review, approve, share |
 | `public/scripts.js` | English and Hindi script templates |

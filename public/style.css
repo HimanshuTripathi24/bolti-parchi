@@ -188,6 +188,17 @@ textarea { min-height: 120px; resize: vertical; line-height: 1.6; }
 .flag.medium { background: var(--saffron-wash); color: #7a420b; }
 .flag.low { background: var(--red-wash); color: var(--red); }
 .written { font-family: var(--serif); color: var(--muted); font-size: var(--t-sm); margin: 4px 0 0; }
+.decoded { margin: 2px 0 0; font-size: var(--t-sm); color: var(--ink); }
+.abbrev-list { margin-top: 12px; font-size: var(--t-sm); }
+.abbrev-list summary { cursor: pointer; color: var(--ink); }
+.muted-inline { color: var(--muted); }
+.abbrev-scroll { max-height: 360px; overflow: auto; margin-top: 8px; border: 1px solid var(--rule); border-radius: 6px; background: #fff; }
+.abbrev-list table { width: 100%; border-collapse: collapse; }
+.abbrev-list th, .abbrev-list td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid var(--rule); }
+.abbrev-list thead th { position: sticky; top: 0; background: #f5f7fb; font-weight: 500; color: var(--muted); }
+.abbrev-list tbody th { font-weight: 700; color: var(--ink); width: 34%; overflow-wrap: anywhere; }
+.abbr-hi { display: block; color: var(--muted); }
+.abbr-caution { display: block; color: #7a420b; font-size: var(--t-xs); margin-top: 2px; }
 .doubt { margin: 8px 0 0; font-size: var(--t-sm); color: #6e3d09; background: var(--saffron-wash); border-radius: 6px; padding: 6px 10px; }
 .med.low .doubt { color: var(--red); background: var(--red-wash); }
 .med.low { box-shadow: inset 3px 0 0 var(--red); padding-left: 10px; margin-left: -13px; }

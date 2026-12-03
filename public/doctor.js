@@ -437,6 +437,7 @@ function renderMeds() {
           conf === "medium" ? el("span", { class: "flag medium" }, "Check this") : conf === "low" ? el("span", { class: "flag low" }, "AI unsure") : null),
         el("p", { class: `med-plain${plain ? "" : " empty"}` }, plain || MISSING),
         m.as_written ? el("p", { class: "written" }, `Written as “${m.as_written}”`) : null,
+        m.abbreviations?.length ? el("p", { class: "decoded" }, m.abbreviations.map((a) => `${a.abbr} = ${a.meaning}`).join("; ")) : null,
         m.doubts ? el("p", { class: "doubt" }, m.doubts) : null),
       el("details", { class: "med-edit" },
         el("summary", {}, "Edit"),
@@ -462,6 +463,21 @@ function renderMeds() {
     box.append(li);
   });
 }
+
+// ---------- abbreviation reference list ----------
+let abbrevLoaded = false;
+$("abbrevList").addEventListener("toggle", async (e) => {
+  if (!e.target.open || abbrevLoaded) return;
+  try {
+    const list = await api("/api/abbreviations");
+    const body = $("abbrevRows");
+    body.replaceChildren(...list.entries.map((x) => el("tr", {},
+      el("th", { scope: "row" }, [x.abbr, ...x.aliases.filter((a) => !/\./.test(a))].join(", ")),
+      el("td", {}, x.meaning, el("span", { class: "abbr-hi", lang: "hi" }, x.hindi), x.caution ? el("span", { class: "abbr-caution" }, x.caution) : null))));
+    $("abbrevCount").textContent = `${list.entries.length} abbreviations`;
+    abbrevLoaded = true;
+  } catch {}
+});
 
 $("addMed").onclick = () => {
   data.medicines.push({ as_written: "", medicine_name: "", name_hindi: "", strength: "", form: "tablet", dose: "1", frequency_as_written: "", times_per_day: 0, times_of_day: [], as_needed: false, food: "not_specified", duration_number: 0, duration_unit: "days", other_instructions: "", other_instructions_hindi: "", confidence: "high", doubts: "", _checked: false });

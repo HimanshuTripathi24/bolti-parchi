@@ -1,0 +1,1140 @@
+{
+  "name": "Bolti Parchi prescription abbreviation list",
+  "version": 1,
+  "about": "Standard prescription abbreviations used in India. Read by the AI reader (built into its instructions) and by the server's own decoder, which cross-checks what the AI read. Edit this file to add or correct entries; run `npm test` afterwards.",
+  "fields": {
+    "abbr": "The abbreviation as usually written, in capitals without dots.",
+    "aliases": "Other ways it is written. Matching ignores case and dots.",
+    "latin": "The Latin or full origin, if any.",
+    "meaning": "Plain English for doctors and patients.",
+    "hindi": "Plain Hindi meaning.",
+    "category": "frequency | timing | food | route | site | form | unit | duration | note",
+    "sets": "What it means for the medicine fields: times_per_day, times_of_day, as_needed, food, form, duration_unit.",
+    "typical_times": "Usual times of day in Indian practice, used only as a suggestion.",
+    "caution": "Why this abbreviation is easy to misread, if it is.",
+    "match": "How it is recognised: word (anywhere, any case), uppercase (only when written in capitals, because it is also an everyday word), after_number (units, only right after a number), line_start_or_word (single-letter forms like T. or C. only at the start of a line; the full word anywhere).",
+    "flag": "true = error-prone: if it appears, the medicine is marked for the doctor to check. flag_when_form = only flag for these medicine forms."
+  },
+  "patterns": [
+    {
+      "pattern": "1-0-1",
+      "meaning": "Doses at morning-afternoon-night; each number is how many units at that time (0 = none).",
+      "examples": {
+        "1-0-1": "morning and night",
+        "1-1-1": "morning, afternoon and night",
+        "0-0-1": "night only",
+        "1-0-0": "morning only",
+        "½-0-½": "half in the morning and half at night"
+      }
+    },
+    {
+      "pattern": "1-1-1-1",
+      "meaning": "Four positions: morning-afternoon-evening-night."
+    },
+    {
+      "pattern": "N/7, N/52, N/12",
+      "meaning": "Duration as a fraction: N/7 = N days, N/52 = N weeks, N/12 = N months.",
+      "examples": {
+        "5/7": "5 days",
+        "2/52": "2 weeks",
+        "1/12": "1 month"
+      }
+    },
+    {
+      "pattern": "x Nd, x N days, x N wk",
+      "meaning": "Duration written with x (times): x 5d = for 5 days, x 2 wk = for 2 weeks."
+    },
+    {
+      "pattern": "QnH",
+      "meaning": "Every n hours, e.g. Q6H = every 6 hours = 4 times a day."
+    }
+  ],
+  "entries": [
+    {
+      "abbr": "OD",
+      "aliases": [
+        "O.D."
+      ],
+      "latin": "omne in die",
+      "meaning": "once a day",
+      "hindi": "दिन में एक बार",
+      "category": "frequency",
+      "sets": {
+        "times_per_day": 1
+      },
+      "caution": "In eye-drop orders OD can mean 'right eye' (oculus dexter).",
+      "match": "word",
+      "flag_when_form": [
+        "drops"
+      ]
+    },
+    {
+      "abbr": "QD",
+      "aliases": [
+        "Q.D."
+      ],
+      "latin": "quaque die",
+      "meaning": "once a day",
+      "hindi": "दिन में एक बार",
+      "category": "frequency",
+      "sets": {
+        "times_per_day": 1
+      },
+      "caution": "Error-prone: can be misread as QID (four times a day) or QOD (every other day).",
+      "match": "word",
+      "flag": true
+    },
+    {
+      "abbr": "BD",
+      "aliases": [
+        "BID",
+        "B.D.",
+        "B.I.D."
+      ],
+      "latin": "bis in die",
+      "meaning": "twice a day",
+      "hindi": "दिन में दो बार",
+      "category": "frequency",
+      "sets": {
+        "times_per_day": 2
+      },
+      "typical_times": [
+        "morning",
+        "night"
+      ],
+      "match": "word"
+    },
+    {
+      "abbr": "TDS",
+      "aliases": [
+        "TID",
+        "T.D.S.",
+        "T.I.D.",
+        "TDs"
+      ],
+      "latin": "ter die sumendum / ter in die",
+      "meaning": "three times a day",
+      "hindi": "दिन में तीन बार",
+      "category": "frequency",
+      "sets": {
+        "times_per_day": 3
+      },
+      "typical_times": [
+        "morning",
+        "afternoon",
+        "night"
+      ],
+      "match": "word"
+    },
+    {
+      "abbr": "QID",
+      "aliases": [
+        "QDS",
+        "Q.I.D.",
+        "Q.D.S."
+      ],
+      "latin": "quater in die / quater die sumendum",
+      "meaning": "four times a day",
+      "hindi": "दिन में चार बार",
+      "category": "frequency",
+      "sets": {
+        "times_per_day": 4
+      },
+      "typical_times": [
+        "morning",
+        "afternoon",
+        "evening",
+        "night"
+      ],
+      "match": "word"
+    },
+    {
+      "abbr": "HS",
+      "aliases": [
+        "H.S."
+      ],
+      "latin": "hora somni",
+      "meaning": "at bedtime",
+      "hindi": "सोते समय",
+      "category": "timing",
+      "sets": {
+        "times_per_day": 1,
+        "times_of_day": [
+          "bedtime"
+        ]
+      },
+      "caution": "HS can also mean 'half-strength'.",
+      "match": "word"
+    },
+    {
+      "abbr": "OM",
+      "aliases": [
+        "O.M."
+      ],
+      "latin": "omni mane",
+      "meaning": "every morning",
+      "hindi": "रोज़ सुबह",
+      "category": "timing",
+      "sets": {
+        "times_per_day": 1,
+        "times_of_day": [
+          "morning"
+        ]
+      },
+      "match": "uppercase"
+    },
+    {
+      "abbr": "ON",
+      "aliases": [
+        "O.N."
+      ],
+      "latin": "omni nocte",
+      "meaning": "every night",
+      "hindi": "रोज़ रात को",
+      "category": "timing",
+      "sets": {
+        "times_per_day": 1,
+        "times_of_day": [
+          "night"
+        ]
+      },
+      "match": "uppercase"
+    },
+    {
+      "abbr": "MANE",
+      "aliases": [],
+      "latin": "mane",
+      "meaning": "in the morning",
+      "hindi": "सुबह",
+      "category": "timing",
+      "sets": {
+        "times_of_day": [
+          "morning"
+        ]
+      },
+      "match": "word"
+    },
+    {
+      "abbr": "NOCTE",
+      "aliases": [],
+      "latin": "nocte",
+      "meaning": "at night",
+      "hindi": "रात को",
+      "category": "timing",
+      "sets": {
+        "times_of_day": [
+          "night"
+        ]
+      },
+      "match": "word"
+    },
+    {
+      "abbr": "SOS",
+      "aliases": [
+        "S.O.S."
+      ],
+      "latin": "si opus sit",
+      "meaning": "only if needed",
+      "hindi": "ज़रूरत पड़ने पर ही",
+      "category": "frequency",
+      "sets": {
+        "as_needed": true
+      },
+      "match": "word"
+    },
+    {
+      "abbr": "PRN",
+      "aliases": [
+        "P.R.N."
+      ],
+      "latin": "pro re nata",
+      "meaning": "as needed",
+      "hindi": "ज़रूरत पड़ने पर",
+      "category": "frequency",
+      "sets": {
+        "as_needed": true
+      },
+      "match": "word"
+    },
+    {
+      "abbr": "STAT",
+      "aliases": [],
+      "latin": "statim",
+      "meaning": "immediately, once",
+      "hindi": "तुरंत, एक बार",
+      "category": "timing",
+      "sets": {},
+      "match": "word"
+    },
+    {
+      "abbr": "QH",
+      "aliases": [
+        "Q1H"
+      ],
+      "latin": "quaque hora",
+      "meaning": "every hour",
+      "hindi": "हर घंटे",
+      "category": "frequency",
+      "sets": {},
+      "match": "word"
+    },
+    {
+      "abbr": "Q4H",
+      "aliases": [],
+      "latin": "quaque quarta hora",
+      "meaning": "every 4 hours (6 times a day)",
+      "hindi": "हर 4 घंटे",
+      "category": "frequency",
+      "sets": {
+        "times_per_day": 6
+      },
+      "match": "word"
+    },
+    {
+      "abbr": "Q6H",
+      "aliases": [],
+      "latin": "quaque sexta hora",
+      "meaning": "every 6 hours (4 times a day)",
+      "hindi": "हर 6 घंटे",
+      "category": "frequency",
+      "sets": {
+        "times_per_day": 4
+      },
+      "match": "word"
+    },
+    {
+      "abbr": "Q8H",
+      "aliases": [],
+      "latin": "quaque octava hora",
+      "meaning": "every 8 hours (3 times a day)",
+      "hindi": "हर 8 घंटे",
+      "category": "frequency",
+      "sets": {
+        "times_per_day": 3
+      },
+      "match": "word"
+    },
+    {
+      "abbr": "Q12H",
+      "aliases": [],
+      "latin": "every 12 hours",
+      "meaning": "every 12 hours (twice a day)",
+      "hindi": "हर 12 घंटे",
+      "category": "frequency",
+      "sets": {
+        "times_per_day": 2
+      },
+      "match": "word"
+    },
+    {
+      "abbr": "QOD",
+      "aliases": [
+        "Q.O.D.",
+        "EOD",
+        "ALT DIE"
+      ],
+      "latin": "quaque altera die / alternis diebus",
+      "meaning": "every other day",
+      "hindi": "एक दिन छोड़कर",
+      "category": "frequency",
+      "sets": {},
+      "caution": "Error-prone: QOD can be misread as QD (once a day) or QID.",
+      "match": "word",
+      "flag": true
+    },
+    {
+      "abbr": "BBF",
+      "aliases": [],
+      "latin": "",
+      "meaning": "before breakfast",
+      "hindi": "नाश्ते से पहले",
+      "category": "food",
+      "sets": {
+        "food": "before_food",
+        "times_of_day": [
+          "morning"
+        ]
+      },
+      "match": "word"
+    },
+    {
+      "abbr": "AC",
+      "aliases": [
+        "A.C."
+      ],
+      "latin": "ante cibum",
+      "meaning": "before food",
+      "hindi": "खाना खाने से पहले",
+      "category": "food",
+      "sets": {
+        "food": "before_food"
+      },
+      "match": "word"
+    },
+    {
+      "abbr": "PC",
+      "aliases": [
+        "P.C."
+      ],
+      "latin": "post cibum",
+      "meaning": "after food",
+      "hindi": "खाना खाने के बाद",
+      "category": "food",
+      "sets": {
+        "food": "after_food"
+      },
+      "match": "word"
+    },
+    {
+      "abbr": "CC",
+      "aliases": [
+        "C.C."
+      ],
+      "latin": "cum cibo",
+      "meaning": "with food",
+      "hindi": "खाने के साथ",
+      "category": "food",
+      "sets": {
+        "food": "with_food"
+      },
+      "caution": "cc can also mean cubic centimetre (= ml).",
+      "match": "word"
+    },
+    {
+      "abbr": "BF",
+      "aliases": [
+        "B/F"
+      ],
+      "latin": "",
+      "meaning": "before food",
+      "hindi": "खाना खाने से पहले",
+      "category": "food",
+      "sets": {
+        "food": "before_food"
+      },
+      "caution": "BF is sometimes used to mean 'breakfast'.",
+      "match": "word"
+    },
+    {
+      "abbr": "AF",
+      "aliases": [
+        "A/F"
+      ],
+      "latin": "",
+      "meaning": "after food",
+      "hindi": "खाना खाने के बाद",
+      "category": "food",
+      "sets": {
+        "food": "after_food"
+      },
+      "match": "word"
+    },
+    {
+      "abbr": "ES",
+      "aliases": [
+        "E/S",
+        "EMPTY STOMACH"
+      ],
+      "latin": "",
+      "meaning": "on an empty stomach",
+      "hindi": "खाली पेट",
+      "category": "food",
+      "sets": {
+        "food": "empty_stomach"
+      },
+      "match": "word"
+    },
+    {
+      "abbr": "PO",
+      "aliases": [
+        "P.O."
+      ],
+      "latin": "per os",
+      "meaning": "by mouth",
+      "hindi": "मुंह से",
+      "category": "route",
+      "sets": {},
+      "match": "word"
+    },
+    {
+      "abbr": "SL",
+      "aliases": [
+        "S.L."
+      ],
+      "latin": "sub lingua",
+      "meaning": "under the tongue",
+      "hindi": "जीभ के नीचे",
+      "category": "route",
+      "sets": {},
+      "match": "word"
+    },
+    {
+      "abbr": "IM",
+      "aliases": [
+        "I.M."
+      ],
+      "latin": "intramuscular",
+      "meaning": "injection into a muscle",
+      "hindi": "मांसपेशी में इंजेक्शन",
+      "category": "route",
+      "sets": {
+        "form": "injection"
+      },
+      "match": "word"
+    },
+    {
+      "abbr": "IV",
+      "aliases": [
+        "I.V."
+      ],
+      "latin": "intravenous",
+      "meaning": "into a vein",
+      "hindi": "नस में",
+      "category": "route",
+      "sets": {
+        "form": "injection"
+      },
+      "match": "word"
+    },
+    {
+      "abbr": "SC",
+      "aliases": [
+        "S.C.",
+        "SQ",
+        "S/C",
+        "SUBCUT"
+      ],
+      "latin": "subcutaneous",
+      "meaning": "injection under the skin",
+      "hindi": "त्वचा के नीचे इंजेक्शन",
+      "category": "route",
+      "sets": {
+        "form": "injection"
+      },
+      "caution": "SC/SQ are error-prone; 'subcut' is safer.",
+      "match": "word",
+      "flag": true
+    },
+    {
+      "abbr": "PR",
+      "aliases": [
+        "P.R."
+      ],
+      "latin": "per rectum",
+      "meaning": "into the back passage (rectum)",
+      "hindi": "मलद्वार से",
+      "category": "route",
+      "sets": {},
+      "match": "uppercase"
+    },
+    {
+      "abbr": "PV",
+      "aliases": [
+        "P.V."
+      ],
+      "latin": "per vaginam",
+      "meaning": "into the vagina",
+      "hindi": "योनि में",
+      "category": "route",
+      "sets": {},
+      "match": "uppercase"
+    },
+    {
+      "abbr": "LA",
+      "aliases": [
+        "L/A",
+        "TOP",
+        "TOPICAL"
+      ],
+      "latin": "local application",
+      "meaning": "apply on the affected area",
+      "hindi": "प्रभावित जगह पर लगाएं",
+      "category": "route",
+      "sets": {},
+      "match": "uppercase"
+    },
+    {
+      "abbr": "NEB",
+      "aliases": [
+        "NEBU",
+        "NEBULISATION",
+        "NEBULIZATION"
+      ],
+      "latin": "",
+      "meaning": "by nebuliser",
+      "hindi": "नेबुलाइज़र से",
+      "category": "route",
+      "sets": {},
+      "match": "word"
+    },
+    {
+      "abbr": "OS",
+      "aliases": [
+        "O.S."
+      ],
+      "latin": "oculus sinister",
+      "meaning": "left eye",
+      "hindi": "बाईं आंख",
+      "category": "site",
+      "sets": {},
+      "caution": "Error-prone: can be confused with OD (right eye) or OU.",
+      "match": "uppercase",
+      "flag": true
+    },
+    {
+      "abbr": "OU",
+      "aliases": [
+        "O.U."
+      ],
+      "latin": "oculus uterque",
+      "meaning": "both eyes",
+      "hindi": "दोनों आंखें",
+      "category": "site",
+      "sets": {},
+      "match": "uppercase"
+    },
+    {
+      "abbr": "RE",
+      "aliases": [
+        "R/E"
+      ],
+      "latin": "",
+      "meaning": "right eye",
+      "hindi": "दाईं आंख",
+      "category": "site",
+      "sets": {},
+      "match": "uppercase"
+    },
+    {
+      "abbr": "LE",
+      "aliases": [
+        "L/E"
+      ],
+      "latin": "",
+      "meaning": "left eye",
+      "hindi": "बाईं आंख",
+      "category": "site",
+      "sets": {},
+      "match": "uppercase"
+    },
+    {
+      "abbr": "BE",
+      "aliases": [
+        "B/E"
+      ],
+      "latin": "",
+      "meaning": "both eyes",
+      "hindi": "दोनों आंखें",
+      "category": "site",
+      "sets": {},
+      "match": "uppercase"
+    },
+    {
+      "abbr": "AD",
+      "aliases": [
+        "A.D."
+      ],
+      "latin": "auris dextra",
+      "meaning": "right ear",
+      "hindi": "दायां कान",
+      "category": "site",
+      "sets": {},
+      "caution": "Error-prone: AD is also used for 'alternate day'. Confirm which is meant.",
+      "match": "uppercase",
+      "flag": true
+    },
+    {
+      "abbr": "AS",
+      "aliases": [
+        "A.S."
+      ],
+      "latin": "auris sinistra",
+      "meaning": "left ear",
+      "hindi": "बायां कान",
+      "category": "site",
+      "sets": {},
+      "caution": "Error-prone: can be confused with OS (left eye).",
+      "match": "uppercase",
+      "flag": true
+    },
+    {
+      "abbr": "AU",
+      "aliases": [
+        "A.U."
+      ],
+      "latin": "auris utraque",
+      "meaning": "both ears",
+      "hindi": "दोनों कान",
+      "category": "site",
+      "sets": {},
+      "caution": "Error-prone: can be confused with OU (both eyes).",
+      "match": "uppercase",
+      "flag": true
+    },
+    {
+      "abbr": "TAB",
+      "aliases": [
+        "T",
+        "TABS",
+        "TABLET"
+      ],
+      "latin": "tabella",
+      "meaning": "tablet",
+      "hindi": "गोली",
+      "category": "form",
+      "sets": {
+        "form": "tablet"
+      },
+      "match": "line_start_or_word"
+    },
+    {
+      "abbr": "CAP",
+      "aliases": [
+        "C",
+        "CAPS",
+        "CAPSULE"
+      ],
+      "latin": "capsula",
+      "meaning": "capsule",
+      "hindi": "कैप्सूल",
+      "category": "form",
+      "sets": {
+        "form": "capsule"
+      },
+      "match": "line_start_or_word"
+    },
+    {
+      "abbr": "SYP",
+      "aliases": [
+        "SYR",
+        "SYRUP"
+      ],
+      "latin": "syrupus",
+      "meaning": "syrup",
+      "hindi": "सिरप",
+      "category": "form",
+      "sets": {
+        "form": "syrup"
+      },
+      "match": "word"
+    },
+    {
+      "abbr": "SUSP",
+      "aliases": [
+        "SUSPENSION"
+      ],
+      "latin": "suspensio",
+      "meaning": "suspension (liquid; shake well)",
+      "hindi": "सिरप (हिलाकर)",
+      "category": "form",
+      "sets": {
+        "form": "suspension"
+      },
+      "match": "word"
+    },
+    {
+      "abbr": "INJ",
+      "aliases": [
+        "INJECTION"
+      ],
+      "latin": "injectio",
+      "meaning": "injection",
+      "hindi": "इंजेक्शन",
+      "category": "form",
+      "sets": {
+        "form": "injection"
+      },
+      "match": "word"
+    },
+    {
+      "abbr": "OINT",
+      "aliases": [
+        "UNG",
+        "OINTMENT"
+      ],
+      "latin": "unguentum",
+      "meaning": "ointment",
+      "hindi": "मलहम",
+      "category": "form",
+      "sets": {
+        "form": "ointment"
+      },
+      "match": "word"
+    },
+    {
+      "abbr": "CRM",
+      "aliases": [
+        "CREAM"
+      ],
+      "latin": "cremor",
+      "meaning": "cream",
+      "hindi": "क्रीम",
+      "category": "form",
+      "sets": {
+        "form": "cream"
+      },
+      "match": "word"
+    },
+    {
+      "abbr": "LOT",
+      "aliases": [
+        "LOTION"
+      ],
+      "latin": "lotio",
+      "meaning": "lotion",
+      "hindi": "लोशन",
+      "category": "form",
+      "sets": {
+        "form": "lotion"
+      },
+      "match": "word"
+    },
+    {
+      "abbr": "GEL",
+      "aliases": [],
+      "latin": "",
+      "meaning": "gel",
+      "hindi": "जेल",
+      "category": "form",
+      "sets": {
+        "form": "gel"
+      },
+      "match": "word"
+    },
+    {
+      "abbr": "GTT",
+      "aliases": [
+        "GTTS",
+        "DROPS",
+        "DROP"
+      ],
+      "latin": "guttae",
+      "meaning": "drops",
+      "hindi": "बूंदें",
+      "category": "form",
+      "sets": {
+        "form": "drops"
+      },
+      "match": "word"
+    },
+    {
+      "abbr": "SACH",
+      "aliases": [
+        "SACHET"
+      ],
+      "latin": "",
+      "meaning": "sachet",
+      "hindi": "पाउच",
+      "category": "form",
+      "sets": {
+        "form": "sachet"
+      },
+      "match": "word"
+    },
+    {
+      "abbr": "PWD",
+      "aliases": [
+        "PDR",
+        "POWDER"
+      ],
+      "latin": "pulvis",
+      "meaning": "powder",
+      "hindi": "पाउडर",
+      "category": "form",
+      "sets": {
+        "form": "powder"
+      },
+      "match": "word"
+    },
+    {
+      "abbr": "INH",
+      "aliases": [
+        "MDI",
+        "INHALER"
+      ],
+      "latin": "",
+      "meaning": "inhaler",
+      "hindi": "इनहेलर",
+      "category": "form",
+      "sets": {
+        "form": "inhaler"
+      },
+      "match": "word"
+    },
+    {
+      "abbr": "SUPP",
+      "aliases": [
+        "SUPPOSITORY"
+      ],
+      "latin": "suppositorium",
+      "meaning": "suppository",
+      "hindi": "सपोसिटरी",
+      "category": "form",
+      "sets": {
+        "form": "suppository"
+      },
+      "match": "word"
+    },
+    {
+      "abbr": "SOL",
+      "aliases": [
+        "SOLN",
+        "SOLUTION"
+      ],
+      "latin": "solutio",
+      "meaning": "solution (liquid)",
+      "hindi": "घोल",
+      "category": "form",
+      "sets": {},
+      "match": "word"
+    },
+    {
+      "abbr": "MW",
+      "aliases": [
+        "M/W",
+        "MOUTHWASH"
+      ],
+      "latin": "",
+      "meaning": "mouthwash",
+      "hindi": "माउथवॉश",
+      "category": "form",
+      "sets": {
+        "form": "mouthwash"
+      },
+      "match": "word"
+    },
+    {
+      "abbr": "TSF",
+      "aliases": [
+        "TSP",
+        "TEASPOON"
+      ],
+      "latin": "",
+      "meaning": "teaspoon (5 ml)",
+      "hindi": "चम्मच (5 मिलीलीटर)",
+      "category": "unit",
+      "sets": {},
+      "match": "after_number"
+    },
+    {
+      "abbr": "TBSP",
+      "aliases": [
+        "TBS",
+        "TABLESPOON"
+      ],
+      "latin": "",
+      "meaning": "tablespoon (15 ml)",
+      "hindi": "बड़ा चम्मच (15 मिलीलीटर)",
+      "category": "unit",
+      "sets": {},
+      "caution": "Can be confused with tsp (5 ml); check the amount.",
+      "match": "after_number",
+      "flag": true
+    },
+    {
+      "abbr": "ML",
+      "aliases": [],
+      "latin": "",
+      "meaning": "millilitre",
+      "hindi": "मिलीलीटर",
+      "category": "unit",
+      "sets": {},
+      "match": "after_number"
+    },
+    {
+      "abbr": "MG",
+      "aliases": [],
+      "latin": "",
+      "meaning": "milligram",
+      "hindi": "मिलीग्राम",
+      "category": "unit",
+      "sets": {},
+      "match": "after_number"
+    },
+    {
+      "abbr": "MCG",
+      "aliases": [
+        "UG",
+        "µG"
+      ],
+      "latin": "",
+      "meaning": "microgram (one-thousandth of a mg)",
+      "hindi": "माइक्रोग्राम",
+      "category": "unit",
+      "sets": {},
+      "caution": "µg can be misread as mg (1000 times more).",
+      "match": "after_number",
+      "flag": true
+    },
+    {
+      "abbr": "G",
+      "aliases": [
+        "GM",
+        "GMS"
+      ],
+      "latin": "",
+      "meaning": "gram",
+      "hindi": "ग्राम",
+      "category": "unit",
+      "sets": {},
+      "match": "after_number"
+    },
+    {
+      "abbr": "IU",
+      "aliases": [
+        "I.U."
+      ],
+      "latin": "",
+      "meaning": "international units",
+      "hindi": "यूनिट",
+      "category": "unit",
+      "sets": {},
+      "caution": "Error-prone: IU can be misread as IV or as the number 10.",
+      "match": "after_number",
+      "flag": true
+    },
+    {
+      "abbr": "U",
+      "aliases": [
+        "UNITS"
+      ],
+      "latin": "",
+      "meaning": "units",
+      "hindi": "यूनिट",
+      "category": "unit",
+      "sets": {},
+      "caution": "Error-prone: 'U' can be misread as 0 or 4. Write 'units'.",
+      "match": "after_number",
+      "flag": true
+    },
+    {
+      "abbr": "CONTD",
+      "aliases": [
+        "CONT",
+        "CONTINUE",
+        "TO CONTINUE"
+      ],
+      "latin": "",
+      "meaning": "continue (no end date)",
+      "hindi": "जारी रखें",
+      "category": "duration",
+      "sets": {
+        "duration_unit": "continue"
+      },
+      "match": "word"
+    },
+    {
+      "abbr": "TFA",
+      "aliases": [
+        "T.F.A.",
+        "TILL FURTHER ADVICE"
+      ],
+      "latin": "",
+      "meaning": "until the doctor advises otherwise",
+      "hindi": "डॉक्टर के बताने तक",
+      "category": "duration",
+      "sets": {
+        "duration_unit": "continue"
+      },
+      "match": "word"
+    },
+    {
+      "abbr": "RX",
+      "aliases": [
+        "℞"
+      ],
+      "latin": "recipe",
+      "meaning": "prescription (start of the medicines)",
+      "hindi": "दवाइयां",
+      "category": "note",
+      "sets": {},
+      "match": "word"
+    },
+    {
+      "abbr": "ADV",
+      "aliases": [
+        "ADVICE"
+      ],
+      "latin": "",
+      "meaning": "advice",
+      "hindi": "सलाह",
+      "category": "note",
+      "sets": {},
+      "match": "word"
+    },
+    {
+      "abbr": "REV",
+      "aliases": [
+        "R/V",
+        "F/U",
+        "FU",
+        "REVIEW",
+        "FOLLOW UP"
+      ],
+      "latin": "",
+      "meaning": "review / follow-up visit",
+      "hindi": "दोबारा दिखाना",
+      "category": "note",
+      "sets": {},
+      "match": "word"
+    },
+    {
+      "abbr": "C/O",
+      "aliases": [
+        "CO"
+      ],
+      "latin": "",
+      "meaning": "complains of (symptoms, not treatment)",
+      "hindi": "शिकायत",
+      "category": "note",
+      "sets": {},
+      "match": "uppercase"
+    },
+    {
+      "abbr": "H/O",
+      "aliases": [
+        "HO"
+      ],
+      "latin": "",
+      "meaning": "history of (not treatment)",
+      "hindi": "पहले की बीमारी",
+      "category": "note",
+      "sets": {},
+      "match": "uppercase"
+    },
+    {
+      "abbr": "K/C/O",
+      "aliases": [
+        "KCO"
+      ],
+      "latin": "",
+      "meaning": "known case of (not treatment)",
+      "hindi": "पुरानी बीमारी",
+      "category": "note",
+      "sets": {},
+      "match": "word"
+    },
+    {
+      "abbr": "DX",
+      "aliases": [
+        "D/X"
+      ],
+      "latin": "",
+      "meaning": "diagnosis (not treatment)",
+      "hindi": "रोग का नाम",
+      "category": "note",
+      "sets": {},
+      "match": "uppercase"
+    },
+    {
+      "abbr": "NKDA",
+      "aliases": [],
+      "latin": "",
+      "meaning": "no known drug allergies",
+      "hindi": "किसी दवा से एलर्जी नहीं",
+      "category": "note",
+      "sets": {},
+      "match": "word"
+    }
+  ]
+}
